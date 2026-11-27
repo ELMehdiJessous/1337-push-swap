@@ -1,4 +1,7 @@
-SRC = ft_split.c ft_push_swap_utils.c
+SRC = parsing/ft_split.c\
+	 utils/push_swap_utils.c\
+	 parsing/handling.c
+
 OBJ = ${SRC:%.c=%.o}
 NAME = push_swap.a
 CC = cc 

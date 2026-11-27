@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../headers/push_swap.h"
 
 static int	count_word(char const *s, char r)
 {
@@ -86,9 +86,13 @@ static char	**concatenate(char const *s, size_t words, char c)
 char	**ft_split(char const *s, char c)
 {
 	size_t	words;
+	char	**res;
 
 	if (!s)
 		return (NULL);
 	words = count_word(s, c);
-	return (concatenate(s, words, c));
+	res = concatenate(s, words, c);
+	if (handling(res,words))
+		return (res);
+	return (NULL);
 }
