@@ -21,15 +21,13 @@ int main(int argc, char **argv)
     if (argc <= 1)
     {
         error_returned();
-        return 0;
+        return 1;
     }
-    if (argc == 2)    
-        strs = ft_split(argv[1], ' ');
-        
+    strs = ft_split(&argv[1], argc - 1 , ' ');
     if (!strs)
     {
         error_returned();
-        return 0;
+        return (1);
     }
     i = 0;
     while (i < 6)

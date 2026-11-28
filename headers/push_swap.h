@@ -23,7 +23,7 @@ typedef struct a_stack
     struct a_satck *next;
 } a_list;
 
-char	**ft_split(char const *s, char c);
+char	**ft_split(char const **s, int len, char c);
 void    error_returned();
 int     handling(char **res, size_t words);
 

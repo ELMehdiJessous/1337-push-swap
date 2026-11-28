@@ -56,42 +56,55 @@ static void	free_all(char **p, size_t size)
 	return ;
 }
 
-static char	**concatenate(char const *s, size_t words, char c)
+static char	**concatenate(char const **s, int len, size_t words, char c)
 {
 	char	**p;
 	size_t	j;
+	size_t	i;
+	size_t	u;
 
 	p = malloc(sizeof(char *) * (words + 1));
 	if (!p)
 		return (NULL);
 	j = 0;
-	while (*s && j < words)
+	i = 0;
+	while (i < len)
 	{
-		if (*s != c)
+		u = 0;
+		while (s[i][u] && j < words)
 		{
-			*(p + j) = allocate(&*s, c);
-			if (!p[j])
-				return (free_all(p, j), NULL);
-			while (*s && *s != c)
-				s++;
-			j++;
+			if (s[i][u] != c)
+			{
+				*(p + j) = allocate(&s[i][u] , c);
+				if (!p[j])
+					return (free_all(p, j), NULL);
+				while (s[i][u] && s[i][u] != c)
+						u++;
+				j++;
+			}
+			else
+				u++;
 		}
-		if (*s)
-			s++;
+		i++;
 	}
 	*(p + j) = NULL;
 	return (p);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(const char  **s, int len, char c)
 {
 	size_t	words;
 	char	**res;
+	int		i;
 
+	i  = 0;
+	words = 0;
 	if (!s)
 		return (NULL);
-	words = count_word(s, c);
-	res = concatenate(s, words, c);
+	while (i < len)
+		words += count_word(s[i++], c);
+
+	res = concatenate(s, len, words, c);
 	if (handling(res,words))
 		return (res);
 	return (NULL);
