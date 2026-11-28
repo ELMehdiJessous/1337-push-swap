@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/11/27 17:54:28 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:35:55 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,9 @@ typedef struct a_stack
     struct a_satck *next;
 } a_list;
 
-char	**ft_split(char const **s, int len, char c);
-void    error_returned();
+char	**ft_split(char  **s, int len, char c);
+int     error_returned();
 int     handling(char **res, size_t words);
+int     ft_strcmp(const char *s1, const char *s2);
 
 # endif

@@ -56,7 +56,7 @@ static void	free_all(char **p, size_t size)
 	return ;
 }
 
-static char	**concatenate(char const **s, int len, size_t words, char c)
+static char	**concatenate(char **s, int len, size_t words, char c)
 {
 	char	**p;
 	size_t	j;
@@ -66,6 +66,7 @@ static char	**concatenate(char const **s, int len, size_t words, char c)
 	p = malloc(sizeof(char *) * (words + 1));
 	if (!p)
 		return (NULL);
+	*(p + words) = NULL;
 	j = 0;
 	i = 0;
 	while (i < len)
@@ -87,11 +88,10 @@ static char	**concatenate(char const **s, int len, size_t words, char c)
 		}
 		i++;
 	}
-	*(p + j) = NULL;
 	return (p);
 }
 
-char	**ft_split(const char  **s, int len, char c)
+char	**ft_split(char  **s, int len, char c)
 {
 	size_t	words;
 	char	**res;

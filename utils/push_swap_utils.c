@@ -6,14 +6,14 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:30:53 by eljessou          #+#    #+#             */
-/*   Updated: 2026/11/27 18:43:26 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:35:33 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/push_swap.h"
 
- void error_returned()
- {
-    write(2,"Error\n",6);
-    return;
- }
+int error_returned()
+{
+   write(2,"Error\n",6);
+   return (1);
+}
