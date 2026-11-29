@@ -85,5 +85,3 @@ int handling(char **res, size_t words)
     }
     return (1);
 }
-
-//"--simple", "--medium", "--complex", "--adaptive"

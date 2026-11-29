@@ -18,6 +18,7 @@ int main(int argc, char **argv)
     a_list  *head;
     int     strsSize;
     char    v;
+    
 
     head = NULL;
     if (argc <= 1)
@@ -29,10 +30,8 @@ int main(int argc, char **argv)
     v = init_stack(&head, strs, strsSize);
     if (v == '1')
         return (error_returned());
-    printf("char:%c\n",v);
-    while (head)
-    {
-        printf(":%d: ",head->val);
-        head = head->next;
-    }
+    // if (v == 's')
+    // else if (v == 'm')
+    // else if (v == 'c')
+    // else if (v == 'a')
 }

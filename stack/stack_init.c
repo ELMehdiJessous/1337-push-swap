@@ -92,11 +92,10 @@ char    init_stack(a_list **head, char **strs, int strsSize)
         else if ( strs[i][0] && !(strs[i][1] == '-' && strs[i][2] == '-'))
         {
             val = ft_atoi(strs[i]);
-            if ( val > 2147483647 || val < -2147483648 || check_prev(head, val))
-            {
-                if (!ft_lstadd_back(head, val))
-                    return (free_all(head), '1');
-            }
+            if ( val > 2147483647 || val < -2147483648 || !check_prev(head, val))
+				return (free_all(head), '1');
+			if (!ft_lstadd_back(head, val))
+				return (free_all(head), '1');
         }
         i++;
     }
