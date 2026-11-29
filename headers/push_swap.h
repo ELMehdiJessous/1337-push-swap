@@ -19,13 +19,14 @@
 
 typedef struct a_stack
 {
-    int val;
-    struct a_satck *next;
+    int             val;
+    struct a_stack *next;
 } a_list;
 
-char	**ft_split(char  **s, int len, char c);
+char	**ft_split(char  **s, int len, char c, int *wordsSize);
 int     error_returned();
 int     handling(char **res, size_t words);
 int     ft_strcmp(const char *s1, const char *s2);
+char    init_stack(a_list **head, char **strs, int strsSize);
 
 # endif

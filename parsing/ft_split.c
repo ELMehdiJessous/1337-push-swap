@@ -91,7 +91,7 @@ static char	**concatenate(char **s, int len, size_t words, char c)
 	return (p);
 }
 
-char	**ft_split(char  **s, int len, char c)
+char	**ft_split(char  **s, int len, char c, int *wordsSize)
 {
 	size_t	words;
 	char	**res;
@@ -103,7 +103,7 @@ char	**ft_split(char  **s, int len, char c)
 		return (NULL);
 	while (i < len)
 		words += count_word(s[i++], c);
-
+	*wordsSize = words;
 	res = concatenate(s, len, words, c);
 	if (handling(res,words))
 		return (res);
