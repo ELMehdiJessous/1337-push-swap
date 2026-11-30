@@ -35,8 +35,6 @@ static int helper(char c,char *s)
         return (ft_strcmp(s,"medium"));
     if (c == 'c')
         return (ft_strcmp(s,"complex"));
-    if (c == 'a')
-        return (ft_strcmp(s,"adaptive"));
     return (1);
 }
 
@@ -63,6 +61,8 @@ static int check_int(char *s)
         return (0);
     if (*s == '-' || *s == '+')
         s++;
+    if (!*s)
+        return (0);
     while (*s)
     {
         if (!(*s >= '0' && *s <= '9'))
