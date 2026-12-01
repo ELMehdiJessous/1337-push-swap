@@ -31,8 +31,12 @@ double count_mistakes(a_list *head)
    return ((double)mistakes / (double)pairs);
 }
 
-void choose_strategy(double disorder, int a, a_list head)
-{
-   if (a < 0  || a > 3)
-      
-}
+// void choose_strategy(double disorder, int a, a_list head)
+// {
+//    if (a < 0  || a > 3)
+//       printf("%s", );
+//    else
+//    {
+
+//    }
+// }

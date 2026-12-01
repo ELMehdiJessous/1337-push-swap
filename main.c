@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:50:55 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/01 21:39:39 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:54:36 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,10 @@ int main(int argc, char **argv)
     if (!strs || !strsSize || !init_stack(&head, strs, strsSize) || !head)
         return (error_returned());
     disorder = count_mistakes(head);
-    choose_strategy(disorder, cfg.strategy ,head);
+    printf("int:%d\n",cfg.strategy);
+
+    
+    // choose_strategy(disorder, cfg.strategy ,head);
     lst_print(head);
 }
 
