@@ -38,7 +38,7 @@ int	ft_lstadd_back(a_list **lst, int content)
 	return (1);
 }
 
-void	free_all(a_list **head)
+void	free_all_lsts(a_list **head)
 {
 	a_list	*next;
 
@@ -84,13 +84,13 @@ int    init_stack(a_list **head, char **strs, int strsSize)
         if (strs[i][0] && !(strs[i][1] == '-' && strs[i][0] == '-'))
         {
             val = ft_atoi(strs[i]);
-			printf("%d \n",val);
             if ( val > 2147483647 || val < -2147483648 || !check_prev(head, val))
-				return (free_all(head), 0);
+				return (free_all_strs(strs,strsSize),free_all_lsts(head), 0);
 			if (!ft_lstadd_back(head, val))
-				return (free_all(head), 0);
+				return (free_all_strs(strs,strsSize),free_all_lsts(head), 0);
         }
         i++;
     }
+	free_all_strs(strs,strsSize);
     return (1);
 }

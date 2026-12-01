@@ -50,7 +50,7 @@ static char	*allocate(char const *s)
 	return (p);
 }
 
-static void	free_all(char **p, size_t size)
+void	free_all_strs(char **p, size_t size)
 {
 	size_t	i;
 
@@ -83,7 +83,7 @@ static char	**concatenate(char **s, int len, size_t words)
 			{
 				*(p + j) = allocate(&s[i][u]);
 				if (!p[j])
-					return (free_all(p, j), NULL);
+					return (free_all_strs(p, j), NULL);
 				while (s[i][u] && !ft_isspace(s[i][u]))
 					u++;
 				j++;
@@ -101,19 +101,26 @@ char	**ft_split(char **s, int len, t_config *cfg, int *wordsSize)
 	size_t	words;
 	char	**res;
 	int		i;
+	int 	n;
 
 	i = 0;
+	n = 0;
 	words = 0;
 	if (!s)
 		return (NULL);
 	while (i < len)
-		words += count_word(s[i++]);
+	{
+		n = count_word(s[i++]);
+		if (n == 0)
+			return (NULL);
+		words += n;;
+	}
 	*wordsSize = words;
 	res = concatenate(s, len, words);
 	if (!res)
 		return (NULL);
 	if (handling(res, words, cfg))
 		return (res);
-	free_all(res, words);
+	free_all_strs(res, words);
 	return (NULL);
 }

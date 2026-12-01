@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/11/28 16:35:55 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:41:06 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,5 +44,7 @@ int     handling(char **res, size_t words, t_config *cfg);
 int     ft_strcmp(const char *s1, const char *s2);
 int    init_stack(a_list **head, char **strs, int strsSize);
 void	init_config(t_config *cfg);
+void	free_all_strs(char **p, size_t size);
+void	free_all_lsts(a_list **head);
 
 # endif
