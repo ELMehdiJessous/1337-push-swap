@@ -23,10 +23,26 @@ typedef struct a_stack
     struct a_stack *next;
 } a_list;
 
-char	**ft_split(char  **s, int len, char c, int *wordsSize);
+typedef enum s_strategy
+{
+    SIMPLE,
+    MEDIUM,
+    COMPLEX,
+    ADAPTIVE,
+    
+} t_strategy;
+
+typedef struct s_config
+{
+    t_strategy strategy;
+    int bench;
+}t_config;
+
+char	**ft_split(char  **s, int len, t_config *cfg, int *wordsSize);
 int     error_returned();
-int     handling(char **res, size_t words);
+int     handling(char **res, size_t words, t_config *cfg);
 int     ft_strcmp(const char *s1, const char *s2);
-char    init_stack(a_list **head, char **strs, int strsSize);
+int    init_stack(a_list **head, char **strs, int strsSize);
+void	init_config(t_config *cfg);
 
 # endif

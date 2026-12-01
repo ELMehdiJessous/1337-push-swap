@@ -12,7 +12,6 @@
 
 #include "headers/push_swap.h"
 
-
 void lst_print(a_list *haed)
 {
     while (haed)
@@ -27,20 +26,39 @@ int main(int argc, char **argv)
     char    **strs;
     a_list  *head;
     int     strsSize;
-    char    v;
+    t_config cfg;
     
     
     head = NULL;
     if (argc <= 1)
         return (error_returned());
-    strs = ft_split(&argv[1], argc - 1 , ' ', &strsSize);
+    init_config(&cfg);
+    strs = ft_split(&argv[1], argc - 1 ,&cfg, &strsSize);
     if (!strs)
         return (error_returned());
-    v = init_stack(&head, strs, strsSize);
-    if (v == '\0')
-        printf("adaptive!!!\nc");
-    // else if (v == 'm')
-    // else if (v == 'c')
-    // else if (v == 'a')
+    if (!init_stack(&head, strs, strsSize))
+        return (error_returned());
+    if (cfg.strategy == SIMPLE)
+        printf("simple\n");
+    else if (cfg.strategy == COMPLEX)
+        printf("complex\n");
+    else if (cfg.strategy == MEDIUM)
+        printf("MEDIUM\n");
     lst_print(head);
 }
+
+
+// ./push_swap 3 -1 2                  # negatives must be kept
+// ./push_swap -2147483648             # valid
+// ./push_swap -2147483649             # Error
+// ./push_swap -21474836480            # Error (currently slips through)
+// ./push_swap 1 +1                    # Error (duplicate)
+// ./push_swap 0 -0                    # Error (duplicate)
+// ./push_swap ""                      # Error
+// ./push_swap "" 1                    # Error
+// ./push_swap " 1   2 "               # OK
+// ./push_swap 1 2 --simple 3
+// ./push_swap "1 2" "3 abc"           # Error
+// ./push_swap 1-2 / + / - / 1+        # Error
+// ./push_swap 00000000000000000001    # OK (=1)
+// valgrind --leak-check=full ./push_swap ...   # every case above

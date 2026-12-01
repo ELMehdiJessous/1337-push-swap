@@ -59,8 +59,6 @@ static long	ft_atoi(char *nptr)
 	i = 0;
 	sign = 1;
 	res = 0;
-	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
-		i++;
 	if (nptr[i] == '-' || nptr[i] == '+')
 	{
 		if (nptr[i] == '-')
@@ -70,34 +68,29 @@ static long	ft_atoi(char *nptr)
 	while (nptr[i] && (nptr[i] >= '0' && nptr[i] <= '9'))
 	{
 		res = res * 10 + (nptr[i] - '0');
-		if (res > 2147483647)
-			return ((long)(res * sign));
 		i++;
 	}
 	return ((long)(res * sign));
 }
 
-char    init_stack(a_list **head, char **strs, int strsSize)
+int    init_stack(a_list **head, char **strs, int strsSize)
 {
     int		i;
     long	val;
-    char	c;
 
     i = 0;
-    c = '\0';
     while (i < strsSize)
     {
-		if (strs[i][2] && (strs[i][0] == '-' && strs[i][1] == '-'))
-            c = strs[i][2];
-        else if ( strs[i][0] && !(strs[i][1] == '-' && strs[i][2] == '-'))
+        if (strs[i][0] && !(strs[i][1] == '-' && strs[i][0] == '-'))
         {
             val = ft_atoi(strs[i]);
+			printf("%d \n",val);
             if ( val > 2147483647 || val < -2147483648 || !check_prev(head, val))
-				return (free_all(head), '1');
+				return (free_all(head), 0);
 			if (!ft_lstadd_back(head, val))
-				return (free_all(head), '1');
+				return (free_all(head), 0);
         }
         i++;
     }
-    return (c);
+    return (1);
 }

@@ -1,6 +1,11 @@
 #include "../headers/push_swap.h"
 
-static int	count_word(char const *s, char r)
+static int	ft_isspace(char c)
+{
+	return (c == ' ' || (c >= 9 && c <= 13));
+}
+
+static int	count_word(char const *s)
 {
 	size_t	i;
 	size_t	flag;
@@ -11,19 +16,19 @@ static int	count_word(char const *s, char r)
 	words = 0;
 	while (s[i])
 	{
-		if (s[i] != r && flag == 1)
+		if (!ft_isspace(s[i]) && flag == 1)
 		{
 			words++;
 			flag = 0;
 		}
-		else if (s[i] == r)
+		else if (ft_isspace(s[i]))
 			flag = 1;
 		i++;
 	}
 	return (words);
 }
 
-static char	*allocate(char const *s, char r)
+static char	*allocate(char const *s)
 {
 	size_t	size;
 	size_t	i;
@@ -31,7 +36,7 @@ static char	*allocate(char const *s, char r)
 
 	i = 0;
 	size = 0;
-	while (s[size] && s[size] != r)
+	while (s[size] && !ft_isspace(s[size]))
 		size++;
 	p = malloc(sizeof(char) * (size + 1));
 	if (!p)
@@ -56,11 +61,11 @@ static void	free_all(char **p, size_t size)
 	return ;
 }
 
-static char	**concatenate(char **s, int len, size_t words, char c)
+static char	**concatenate(char **s, int len, size_t words)
 {
 	char	**p;
 	size_t	j;
-	size_t	i;
+	int		i;
 	size_t	u;
 
 	p = malloc(sizeof(char *) * (words + 1));
@@ -74,13 +79,13 @@ static char	**concatenate(char **s, int len, size_t words, char c)
 		u = 0;
 		while (s[i][u] && j < words)
 		{
-			if (s[i][u] != c)
+			if (!ft_isspace(s[i][u]))
 			{
-				*(p + j) = allocate(&s[i][u] , c);
+				*(p + j) = allocate(&s[i][u]);
 				if (!p[j])
 					return (free_all(p, j), NULL);
-				while (s[i][u] && s[i][u] != c)
-						u++;
+				while (s[i][u] && !ft_isspace(s[i][u]))
+					u++;
 				j++;
 			}
 			else
@@ -91,21 +96,24 @@ static char	**concatenate(char **s, int len, size_t words, char c)
 	return (p);
 }
 
-char	**ft_split(char  **s, int len, char c, int *wordsSize)
+char	**ft_split(char **s, int len, t_config *cfg, int *wordsSize)
 {
 	size_t	words;
 	char	**res;
 	int		i;
 
-	i  = 0;
+	i = 0;
 	words = 0;
 	if (!s)
 		return (NULL);
 	while (i < len)
-		words += count_word(s[i++], c);
+		words += count_word(s[i++]);
 	*wordsSize = words;
-	res = concatenate(s, len, words, c);
-	if (handling(res,words))
+	res = concatenate(s, len, words);
+	if (!res)
+		return (NULL);
+	if (handling(res, words, cfg))
 		return (res);
+	free_all(res, words);
 	return (NULL);
 }
