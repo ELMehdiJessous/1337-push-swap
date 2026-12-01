@@ -1,5 +1,6 @@
 #include "../headers/push_swap.h"
 
+
 static int  check_prev(a_list **head, int val)
 {
     a_list  *curr;
@@ -65,7 +66,7 @@ static long	ft_atoi(char *nptr)
 			sign = -1;
 		i++;
 	}
-	while (nptr[i] && (nptr[i] >= '0' && nptr[i] <= '9'))
+	while (nptr[i] && (nptr[i] >= '0' && nptr[i] <= '9' && res <= (long)INT_MAX))
 	{
 		res = res * 10 + (nptr[i] - '0');
 		i++;

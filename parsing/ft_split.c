@@ -5,7 +5,7 @@ static int	ft_isspace(char c)
 	return (c == ' ' || (c >= 9 && c <= 13));
 }
 
-static int	count_word(char const *s)
+static size_t	count_word(char const *s)
 {
 	size_t	i;
 	size_t	flag;
@@ -101,7 +101,7 @@ char	**ft_split(char **s, int len, t_config *cfg, int *wordsSize)
 	size_t	words;
 	char	**res;
 	int		i;
-	int 	n;
+	size_t 	n;
 
 	i = 0;
 	n = 0;

@@ -6,13 +6,14 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/01 13:41:06 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:27:37 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
 
+# include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -42,9 +43,10 @@ char	**ft_split(char  **s, int len, t_config *cfg, int *wordsSize);
 int     error_returned();
 int     handling(char **res, size_t words, t_config *cfg);
 int     ft_strcmp(const char *s1, const char *s2);
-int    init_stack(a_list **head, char **strs, int strsSize);
+int     init_stack(a_list **head, char **strs, int strsSize);
 void	init_config(t_config *cfg);
 void	free_all_strs(char **p, size_t size);
 void	free_all_lsts(a_list **head);
+double count_mistakes(a_list *head);
 
 # endif

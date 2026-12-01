@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:50:55 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/01 16:04:56 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:39:39 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,20 +29,15 @@ int main(int argc, char **argv)
     t_config cfg;
     double  disorder;
     
-    
     head = NULL;
     if (argc <= 1)
         return (1);
     init_config(&cfg);
     strs = ft_split(&argv[1], argc - 1 ,&cfg, &strsSize);
-    if (!strs || !strsSize || !init_stack(&head, strs, strsSize))
+    if (!strs || !strsSize || !init_stack(&head, strs, strsSize) || !head)
         return (error_returned());
-    if (cfg.strategy == SIMPLE)
-        printf("simple\n");
-    else if (cfg.strategy == COMPLEX)
-        printf("complex\n");
-    else if (cfg.strategy == MEDIUM)
-        printf("MEDIUM\n");
+    disorder = count_mistakes(head);
+    choose_strategy(disorder, cfg.strategy ,head);
     lst_print(head);
 }
 
