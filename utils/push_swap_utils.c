@@ -31,12 +31,21 @@ double count_mistakes(a_list *head)
    return ((double)mistakes / (double)pairs);
 }
 
-// void choose_strategy(double disorder, int a, a_list head)
-// {
-//    if (a < 0  || a > 3)
-//       printf("%s", );
-//    else
-//    {
-
-//    }
-// }
+void    choose_sorting_strategy(double disorder, t_config *cfg, a_list **head)
+{
+   if (cfg->strategy == 0 && disorder != 0)
+      simple_algo(head);
+   else if (cfg->strategy == 1 && disorder != 0)
+      medium_algo(head);
+   else if (cfg->strategy == 2 && disorder != 0)
+      complex_algo(head);
+   else
+   {
+      if (disorder > 0 && disorder < 0.2)
+         simple_algo(head);
+      else if (disorder > 0.2 && disorder < 0.5)
+         medium_algo(head);
+      else if (disorder != 0)
+         complex_algo(head);
+   }
+}

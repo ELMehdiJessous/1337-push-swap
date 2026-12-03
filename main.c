@@ -37,10 +37,7 @@ int main(int argc, char **argv)
     if (!strs || !strsSize || !init_stack(&head, strs, strsSize) || !head)
         return (error_returned());
     disorder = count_mistakes(head);
-    printf("int:%d\n",cfg.strategy);
-
-    
-    // choose_strategy(disorder, cfg.strategy ,head);
+    // choose_sorting_strategy(disorder, &cfg, &head);
     lst_print(head);
 }
 

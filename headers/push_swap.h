@@ -47,6 +47,7 @@ int     init_stack(a_list **head, char **strs, int strsSize);
 void	init_config(t_config *cfg);
 void	free_all_strs(char **p, size_t size);
 void	free_all_lsts(a_list **head);
-double count_mistakes(a_list *head);
+double  count_mistakes(a_list *head);
+void    choose_sorting_strategy(double disorder, t_config *cfg, a_list **head);
 
 # endif
