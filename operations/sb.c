@@ -1,6 +1,6 @@
 #include "../headers/push_swap.h"
 
-void swap_b(a_list **b_head)
+void sb(a_list **b_head)
 {
     a_list *second;
     a_list *first;
@@ -15,4 +15,5 @@ void swap_b(a_list **b_head)
     second->next = first;
 
     (*b_head) = second;
+    write(1,"sb\n",3);
 }

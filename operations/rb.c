@@ -14,4 +14,5 @@ void rotate_b(a_list **b_head)
     while (head->next)
         head = head->next;
     head->next = tmp;
+    write(1,"rb\n", 3);
 }

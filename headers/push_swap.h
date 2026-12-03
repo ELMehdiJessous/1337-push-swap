@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/01 21:27:37 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:18:47 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,20 @@ void	free_all_strs(char **p, size_t size);
 void	free_all_lsts(a_list **head);
 double  count_mistakes(a_list *head);
 void    choose_sorting_strategy(double disorder, t_config *cfg, a_list **head);
+
+// operation
+void push_a(a_list **a_head, a_list **b_head);
+void push_b(a_list **a_head, a_list **b_head);
+void rotate_a(a_list **a_head);
+void rotate_b(a_list **b_head);
+void rr(a_list **a_head, a_list **b_head);
+void reverse_rotate_a(a_list **a_head);
+void reverse_rotate_b(a_list **b_head);
+void rrr(a_list *a_head, a_list *b_head);
+void sa(a_list **a_head);
+void sb(a_list **b_head);
+void sab(a_list **a_head, a_list **b_head);
+
+
 
 # endif
