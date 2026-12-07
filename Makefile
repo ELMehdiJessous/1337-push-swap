@@ -1,7 +1,13 @@
 SRC = parsing/ft_split.c\
-	 utils/push_swap_utils.c\
 	 parsing/handling.c\
+	 utils/push_swap_utils.c\
 	 stack/stack_init.c\
+	 stack/indexing_node.c\
+	 sorting/simple.c\
+	 operations/push.c\
+	 operations/reverse.c\
+	 operations/rotate.c\
+	 operations/swap.c\
 
 OBJ = ${SRC:%.c=%.o}
 NAME = push_swap.a

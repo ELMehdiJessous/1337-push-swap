@@ -13,16 +13,29 @@
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
 
-# include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <limits.h>
 
-typedef struct a_stack
+typedef struct s_node
 {
     int             val;
-    struct a_stack *next;
-} a_list;
+    int             index;
+    struct s_node *next;
+    
+} t_node;
+
+
+typedef struct s_stack
+{
+    t_node  *top;
+    int     size;
+    
+}t_stack;
+
+
+
 
 typedef enum s_strategy
 {
@@ -39,30 +52,34 @@ typedef struct s_config
     int bench;
 }t_config;
 
-char	**ft_split(char  **s, int len, t_config *cfg, int *wordsSize);
+void    init_config(t_config *cfg);
+char    **ft_split(char  **s, int len, t_config *cfg, int *wordsSize);
 int     error_returned();
 int     handling(char **res, size_t words, t_config *cfg);
 int     ft_strcmp(const char *s1, const char *s2);
-int     init_stack(a_list **head, char **strs, int strsSize);
-void	init_config(t_config *cfg);
+int    init_stack(t_stack *a, char **strs, int strsSize);
+void	set_index(t_stack *stack);
 void	free_all_strs(char **p, size_t size);
-void	free_all_lsts(a_list **head);
-double  count_mistakes(a_list *head);
-void    choose_sorting_strategy(double disorder, t_config *cfg, a_list **head);
 
-// operation
-void push_a(a_list **a_head, a_list **b_head);
-void push_b(a_list **a_head, a_list **b_head);
-void rotate_a(a_list **a_head);
-void rotate_b(a_list **b_head);
-void rr(a_list **a_head, a_list **b_head);
-void reverse_rotate_a(a_list **a_head);
-void reverse_rotate_b(a_list **b_head);
-void rrr(a_list *a_head, a_list *b_head);
-void sa(a_list **a_head);
-void sb(a_list **b_head);
-void sab(a_list **a_head, a_list **b_head);
+void pa(t_stack *a, t_stack *b);
+void pb(t_stack *a, t_stack *b);
+void rra(t_stack *a);
+void rrb(t_stack *b);
+void rrr(t_stack *a, t_stack *b);
+void ra(t_stack *a);
+void rb(t_stack *b);
+void rr(t_stack *a, t_stack *b);
+void sa(t_stack *a);
+void sb(t_stack *b);
+void ss(t_stack *a, t_stack *b);
 
+
+double  compute_disorder(t_stack *stack);
+void	sort_simple(t_stack *a, t_stack *b);
+void    sort_medium(t_stack *a, t_stack *b);
+void    sort_complex(t_stack *a, t_stack *b);
+void    sort_adaptive(t_stack *a, t_stack *b);
+int     is_sorted(t_stack *a);
 
 
 # endif

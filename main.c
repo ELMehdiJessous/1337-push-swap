@@ -12,47 +12,67 @@
 
 #include "headers/push_swap.h"
 
-void lst_print(a_list *haed)
+void lst_print(t_stack *a)
 {
-    while (haed)
+    t_node *tmp;
+
+    tmp = a->top;
+    while (tmp)
     {
-        printf("head.val:%d:\n",haed->val);
-        haed = haed->next;
+        printf("%d\n", tmp->val);
+        tmp = tmp->next;
     }
+}
+
+static void init_stack_empty(t_stack *s)
+{
+    s->top = NULL;
+    s->size = 0;
+}
+
+void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
+{
+    double  disorder;
+
+    disorder = compute_disorder(a);
+   if (cfg->strategy == 0 && disorder != 0)
+      sort_simple(a, b);
+   // else if (cfg->strategy == 1 && disorder != 0)
+   //    medium_algo(head);
+   // else if (cfg->strategy == 2 && disorder != 0)
+   //    complex_algo(head);
+   else
+   {
+      if (disorder > 0 && disorder < 0.2)
+         sort_simple(a, b);
+      // else if (disorder > 0.2 && disorder < 0.5)
+      //    medium_algo(head);
+      // else if (disorder != 0)
+      //    complex_algo(head);
+   }
 }
 
 int main(int argc, char **argv)
 {
     char    **strs;
-    a_list  *head;
+    t_stack a;
+    t_stack b;
     int     strsSize;
     t_config cfg;
-    double  disorder;
     
-    head = NULL;
+    
+    init_stack_empty(&a);
+    init_stack_empty(&b);
     if (argc <= 1)
-        return (1);
+        return (error_returned());
     init_config(&cfg);
     strs = ft_split(&argv[1], argc - 1 ,&cfg, &strsSize);
-    if (!strs || !strsSize || !init_stack(&head, strs, strsSize) || !head)
+    if (!strs || strsSize == 1)
         return (error_returned());
-    disorder = count_mistakes(head);
-    // choose_sorting_strategy(disorder, &cfg, &head);
-    lst_print(head);
+    if (!strs || !strsSize || !init_stack(&a, strs, strsSize) || !a.top)
+        return (error_returned());
+    run_sort(&a,&b,&cfg);
+    // lst_print(&a);
+    free_all(&a);
+    free_all(&b);
 }
-
-
-// ./push_swap 3 -1 2                  # negatives must be kept
-// ./push_swap -2147483648             # valid
-// ./push_swap -2147483649             # Error
-// ./push_swap -21474836480            # Error (currently slips through)
-// ./push_swap 1 +1                    # Error (duplicate)
-// ./push_swap 0 -0                    # Error (duplicate)
-// ./push_swap ""                      # Error
-// ./push_swap "" 1                    # Error
-// ./push_swap " 1   2 "               # OK
-// ./push_swap 1 2 --simple 3
-// ./push_swap "1 2" "3 abc"           # Error
-// ./push_swap 1-2 / + / - / 1+        # Error
-// ./push_swap 00000000000000000001    # OK (=1)
-// valgrind --leak-check=full ./push_swap ...   # every case above

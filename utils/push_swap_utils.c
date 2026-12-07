@@ -6,46 +6,31 @@ int error_returned()
    return (1);
 }
 
-double count_mistakes(a_list *head)
+double	compute_disorder(t_stack *stack)
 {
-   a_list   *next;
-   long      mistakes;
-   long      pairs;
+	t_node	*curr;
+	t_node	*next;
+	long	mistakes;
+	long	pairs;
 
-   mistakes = 0;
-   pairs = 0;
-   while (head)
-   {
-      next = head->next;
-      while (next)
-      {
-         pairs++;
-         if (head->val > next->val)
-            mistakes++;
-         next = next->next;
-      }
-      head = head->next;
-   }
-   if (pairs == 0)
-      return (0.0);
-   return ((double)mistakes / (double)pairs);
+	if (!stack || !stack->top)
+		return (0.0);
+	mistakes = 0;
+	pairs = 0;
+	curr = stack->top;
+	while (curr)
+	{
+		next = curr->next;
+		while (next)
+		{
+			pairs++;
+			if (curr->val > next->val)
+				mistakes++;
+			next = next->next;
+		}
+		curr = curr->next;
+	}
+	if (pairs == 0)
+		return (0.0);
+	return ((double)mistakes / (double)pairs);
 }
-
-// void    choose_sorting_strategy(double disorder, t_config *cfg, a_list **head)
-// {
-//    if (cfg->strategy == 0 && disorder != 0)
-//       simple_algo(head);
-//    else if (cfg->strategy == 1 && disorder != 0)
-//       medium_algo(head);
-//    else if (cfg->strategy == 2 && disorder != 0)
-//       complex_algo(head);
-//    else
-//    {
-//       if (disorder > 0 && disorder < 0.2)
-//          simple_algo(head);
-//       else if (disorder > 0.2 && disorder < 0.5)
-//          medium_algo(head);
-//       else if (disorder != 0)
-//          complex_algo(head);
-//    }
-// }

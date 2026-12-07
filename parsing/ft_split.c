@@ -54,6 +54,8 @@ void	free_all_strs(char **p, size_t size)
 {
 	size_t	i;
 
+	if (!p)
+		return ;
 	i = 0;
 	while (i < size)
 		free(p[i++]);
