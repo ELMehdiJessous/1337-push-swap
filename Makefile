@@ -8,6 +8,8 @@ SRC = parsing/ft_split.c\
 	 operations/reverse.c\
 	 operations/rotate.c\
 	 operations/swap.c\
+	 ft_printf/ft_printf.c\
+	 ft_printf/ft_printf_utils.c\
 
 OBJ = ${SRC:%.c=%.o}
 NAME = push_swap.a

@@ -73,6 +73,8 @@ int     init_stack(t_stack *a, char **strs, int strsSize);
 void	set_index(t_stack *stack);
 void	free_all_strs(char **p, size_t size);
 int     free_all(t_stack *a);
+int     ft_printf(const char *str, ...);
+
 
 void    pa(t_stack *a, t_stack *b, t_bench *bench);
 void    pb(t_stack *a, t_stack *b, t_bench *bench);

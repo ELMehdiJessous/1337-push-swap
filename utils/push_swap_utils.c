@@ -43,18 +43,19 @@ void bench_it(t_bench *bench, double disorder)
 	total = (bench->ra + bench->rb + bench->rr + bench->rra + bench->rrb +bench->rrr)
 		+ (bench->sa + bench->sb + bench->ss + bench->pa + bench->pb);
 	st = bench->isBench->strategy;
-    printf("[bench] disorder:   %.2f%%\n",disorder * 100);
+
+    ft_printf("[bench] disorder:   %f%%\n",disorder);
 	if (st == 0)
-    	printf("[bench] strategy:   %s\n","SIMPLE");
+    	ft_printf("[bench] strategy:   %s\n","SIMPLE");
 	else if (st == 1)
-    	printf("[bench] strategy:   %s\n","MEDIUM");
+    	ft_printf("[bench] strategy:   %s\n","MEDIUM");
 	else if (st == 2)
-    	printf("[bench] strategy:   %s\n","COMPLEX");
+    	ft_printf("[bench] strategy:   %s\n","COMPLEX");
 	else if (st == 3)
-    	printf("[bench] strategy:	%s\n","ADAPTIVE");
-	printf("[bench] total_ops:	%d\n",total);
-	printf("[bench] sa:	%d	sb:	%d	ss:	%d	pa:	%d	pb:	%d\n", bench->sa, bench->sb,
+    	ft_printf("[bench] strategy:	%s\n","ADAPTIVE");
+	ft_printf("[bench] total_ops:	%d\n",total);
+	ft_printf("[bench] sa:	%d	sb:	%d	ss:	%d	pa:	%d	pb:	%d\n", bench->sa, bench->sb,
 		 bench->ss, bench->pa, bench->pb);
-	printf("[bench] ra:	%d	rb:	%d	rr:	%d	rra:	%d	rrb:	%d	rrr:	%d\n", bench->ra, bench->rb,
+	ft_printf("[bench] ra:	%d	rb:	%d	rr:	%d	rra:	%d	rrb:	%d	rrr:	%d\n", bench->ra, bench->rb,
 		 bench->rr, bench->rra, bench->rrb, bench->rrr);
 }
