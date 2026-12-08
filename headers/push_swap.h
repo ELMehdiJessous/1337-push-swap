@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/03 21:18:47 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:42:48 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ typedef enum s_strategy
     MEDIUM,
     COMPLEX,
     ADAPTIVE,
-    
 } t_strategy;
 
 typedef struct s_config

@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:50:55 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/01 21:54:36 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:39:12 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,21 +30,25 @@ static void init_stack_empty(t_stack *s)
     s->size = 0;
 }
 
-static void bench_init(t_bench *bench, t_config *cfg)
+static int bench_init(t_bench *bench, t_config *cfg)
 {
+    bench->isBench = malloc(sizeof(t_config));
+    if (!bench->isBench)
+        return (0);
     bench->isBench->bench = cfg->bench;
     bench->isBench->strategy = cfg->strategy;
     bench->pa = 0;
-    bench->pb =0;
-    bench->rra =0;
-    bench->rrb =0;
-    bench->rrr =0;
-    bench->ra =0;
-    bench->rb =0;
-    bench->rr =0;
-    bench->sa =0;
-    bench->sb =0;
-    bench->ss =0;
+    bench->pb = 0;
+    bench->rra = 0;
+    bench->rrb = 0;
+    bench->rrr = 0;
+    bench->ra = 0;
+    bench->rb = 0;
+    bench->rr = 0;
+    bench->sa = 0;
+    bench->sb = 0;
+    bench->ss = 0;
+    return (1);
 }
 
 void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
@@ -52,7 +56,8 @@ void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
     double  disorder;
     t_bench bench;
 
-    bench_init(&bench, cfg);
+    if (!bench_init(&bench, cfg))
+        return;
     disorder = compute_disorder(a);
    if (cfg->strategy == 0 && disorder != 0)
         sort_simple(a, b, &bench);
@@ -70,10 +75,7 @@ void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
       //    complex_algo(head);
    }
    if (bench.isBench->bench == 1)
-   {
-        printf("hello\n");
         bench_it(&bench, disorder);
-   }
 }
 
 int main(int argc, char **argv)

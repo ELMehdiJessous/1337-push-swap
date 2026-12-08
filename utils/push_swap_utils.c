@@ -43,7 +43,7 @@ void bench_it(t_bench *bench, double disorder)
 	total = (bench->ra + bench->rb + bench->rr + bench->rra + bench->rrb +bench->rrr)
 		+ (bench->sa + bench->sb + bench->ss + bench->pa + bench->pb);
 	st = bench->isBench->strategy;
-    printf("[bench] disorder:   %f\n",disorder);
+    printf("[bench] disorder:   %.2f%%\n",disorder * 100);
 	if (st == 0)
     	printf("[bench] strategy:   %s\n","SIMPLE");
 	else if (st == 1)
@@ -51,7 +51,7 @@ void bench_it(t_bench *bench, double disorder)
 	else if (st == 2)
     	printf("[bench] strategy:   %s\n","COMPLEX");
 	else if (st == 3)
-    	printf("[bench] strategy:   %s\n","ADAPTIVE");
+    	printf("[bench] strategy:	%s\n","ADAPTIVE");
 	printf("[bench] total_ops:	%d\n",total);
 	printf("[bench] sa:	%d	sb:	%d	ss:	%d	pa:	%d	pb:	%d\n", bench->sa, bench->sb,
 		 bench->ss, bench->pa, bench->pb);
