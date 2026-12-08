@@ -15,14 +15,18 @@ static int	push(t_stack *dst, t_stack *src)
 	return (1);
 }
 
-void	pa(t_stack *a, t_stack *b)
+void	pa(t_stack *a, t_stack *b, t_bench *bench)
 {
-	if (push(a, b))
+	if (push(a, b) && bench->isBench->bench == 0)
 		write(1, "pa\n", 3);
+	else
+		bench->pa++;
 }
 
-void	pb(t_stack *a, t_stack *b)
+void	pb(t_stack *a, t_stack *b, t_bench *bench)
 {
-	if (push(b, a))
+	if (push(b, a) && bench->isBench->bench == 0)
 		write(1, "pb\n", 3);
+	else
+		bench->pb++;
 }

@@ -18,21 +18,27 @@ static int rotate(t_stack *a)
     return (1);
 }
 
-void	ra(t_stack *a)
+void    ra(t_stack *a, t_bench *bench)
 {
-	if (rotate(a))
+	if (rotate(a) && bench->isBench->bench == 0)
 	    write(1, "ra\n", 3);
+    else
+        bench->ra++;
 }
 
-void	rb(t_stack *b)
+void	rb(t_stack *b, t_bench *bench)
 {
-	if (rotate(b))
+	if (rotate(b) && bench->isBench->bench == 0)
 	    write(1, "rb\n", 3);
+    else
+        bench->rb++;
 }
 
-void	rr(t_stack *a, t_stack *b)
+void	rr(t_stack *a, t_stack *b, t_bench *bench)
 {
 	
-    if (rotate(a) || rotate(b))
+    if ((rotate(a) || rotate(b)) && bench->isBench->bench == 0)
 	    write(1, "rr\n", 3);
+    else
+        bench->rr++;
 }

@@ -44,7 +44,7 @@ int get_pos(t_stack *a, t_node *target)
     return (pos);
 }
 
-void sort_simple(t_stack *a, t_stack *b)
+void sort_simple(t_stack *a, t_stack *b, t_bench *bench)
 {
     int     pos;
     int     size;
@@ -57,12 +57,12 @@ void sort_simple(t_stack *a, t_stack *b)
         pos = get_pos(a, min);
         if (pos <= size / 2)
             while (a->top != min)
-                ra(a);
+                    ra(a, bench);
         else
             while (a->top != min)
-                rra(a);
-        pb(a,b);
+                rra(a, bench);
+        pb(a,b, bench);
     }
     while (b->top)
-        pa(a, b);
+        pa(a, b, bench);
 }

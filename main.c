@@ -30,13 +30,32 @@ static void init_stack_empty(t_stack *s)
     s->size = 0;
 }
 
+static void bench_init(t_bench *bench, t_config *cfg)
+{
+    bench->isBench->bench = cfg->bench;
+    bench->isBench->strategy = cfg->strategy;
+    bench->pa = 0;
+    bench->pb =0;
+    bench->rra =0;
+    bench->rrb =0;
+    bench->rrr =0;
+    bench->ra =0;
+    bench->rb =0;
+    bench->rr =0;
+    bench->sa =0;
+    bench->sb =0;
+    bench->ss =0;
+}
+
 void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
 {
     double  disorder;
+    t_bench bench;
 
+    bench_init(&bench, cfg);
     disorder = compute_disorder(a);
    if (cfg->strategy == 0 && disorder != 0)
-      sort_simple(a, b);
+        sort_simple(a, b, &bench);
    // else if (cfg->strategy == 1 && disorder != 0)
    //    medium_algo(head);
    // else if (cfg->strategy == 2 && disorder != 0)
@@ -44,11 +63,16 @@ void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
    else
    {
       if (disorder > 0 && disorder < 0.2)
-         sort_simple(a, b);
+         sort_simple(a, b, &bench);
       // else if (disorder > 0.2 && disorder < 0.5)
       //    medium_algo(head);
       // else if (disorder != 0)
       //    complex_algo(head);
+   }
+   if (bench.isBench->bench == 1)
+   {
+        printf("hello\n");
+        bench_it(&bench, disorder);
    }
 }
 
@@ -73,6 +97,6 @@ int main(int argc, char **argv)
         return (error_returned());
     run_sort(&a,&b,&cfg);
     // lst_print(&a);
-    free_all(&a);
-    free_all(&b);
+    // free_all(&a);
+    // free_all(&b);
 }

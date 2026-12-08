@@ -34,3 +34,27 @@ double	compute_disorder(t_stack *stack)
 		return (0.0);
 	return ((double)mistakes / (double)pairs);
 }
+
+void bench_it(t_bench *bench, double disorder)
+{
+	t_strategy	st;
+	int			total;
+
+	total = (bench->ra + bench->rb + bench->rr + bench->rra + bench->rrb +bench->rrr)
+		+ (bench->sa + bench->sb + bench->ss + bench->pa + bench->pb);
+	st = bench->isBench->strategy;
+    printf("[bench] disorder:   %f\n",disorder);
+	if (st == 0)
+    	printf("[bench] strategy:   %s\n","SIMPLE");
+	else if (st == 1)
+    	printf("[bench] strategy:   %s\n","MEDIUM");
+	else if (st == 2)
+    	printf("[bench] strategy:   %s\n","COMPLEX");
+	else if (st == 3)
+    	printf("[bench] strategy:   %s\n","ADAPTIVE");
+	printf("[bench] total_ops:	%d\n",total);
+	printf("[bench] sa:	%d	sb:	%d	ss:	%d	pa:	%d	pb:	%d\n", bench->sa, bench->sb,
+		 bench->ss, bench->pa, bench->pb);
+	printf("[bench] ra:	%d	rb:	%d	rr:	%d	rra:	%d	rrb:	%d	rrr:	%d\n", bench->ra, bench->rb,
+		 bench->rr, bench->rra, bench->rrb, bench->rrr);
+}

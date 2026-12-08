@@ -18,20 +18,27 @@ static int reverse(t_stack *a)
     return (1);
 }
 
-void	rra(t_stack *a)
+void	rra(t_stack *a, t_bench *bench)
 {
-	if (reverse(a))
+	if (reverse(a) && bench->isBench->bench == 0)
 	    write(1, "rra\n", 4);
+    else
+        bench->rra++;
 }
 
-void	rrb(t_stack *b)
+void	rrb(t_stack *b, t_bench *bench)
 {
-	if (reverse(b))
-	write(1, "rrb\n", 4);
+	if (reverse(b) && bench->isBench->bench == 0)
+	    write(1, "rrb\n", 4);
+    else
+        bench->rrb++;
+
 }
 
-void	rrr(t_stack *a, t_stack *b)
+void	rrr(t_stack *a, t_stack *b, t_bench *bench)
 {
-    if ( reverse(a) || reverse(b))
+    if ((reverse(a) || reverse(b)) && bench->isBench->bench == 0)
 	    write(1, "rrr\n", 4);
+    else
+        bench->rrr++;
 }

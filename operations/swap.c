@@ -17,20 +17,26 @@ static int swap(t_stack *head)
     return (1);
 }
 
-void	sa(t_stack *a)
+void	sa(t_stack *a, t_bench *bench)
 {
-	if (swap(a))
+	if (swap(a) && bench->isBench->bench == 0)
 	    write(1, "sa\n", 3);
+    else
+        bench->sa++;
 }
 
-void	sb(t_stack *b)
+void	sb(t_stack *b, t_bench *bench)
 {
-	if (swap(b))
+	if (swap(b) && bench->isBench->bench == 0)
 	    write(1, "sb\n", 3);
+    else
+        bench->sb++;
 }
 
-void	ss(t_stack *a, t_stack *b)
+void	ss(t_stack *a, t_stack *b, t_bench *bench)
 {
-    if (swap(a) || swap(b))
+    if ((swap(a) || swap(b)) && bench->isBench->bench == 0)
 	    write(1, "ss\n", 3);
+    else
+        bench->ss++;
 }
