@@ -62,6 +62,7 @@ typedef struct bench
     int         sa;
     int         sb;
     int         ss;
+    int         total;
 } t_bench;
 
 void    init_config(t_config *cfg);

@@ -20,7 +20,10 @@ void	pa(t_stack *a, t_stack *b, t_bench *bench)
 	if (push(a, b) && bench->isBench->bench == 0)
 		write(1, "pa\n", 3);
 	else
+	{
 		bench->pa++;
+		bench->total++;
+	}
 }
 
 void	pb(t_stack *a, t_stack *b, t_bench *bench)
@@ -28,5 +31,8 @@ void	pb(t_stack *a, t_stack *b, t_bench *bench)
 	if (push(b, a) && bench->isBench->bench == 0)
 		write(1, "pb\n", 3);
 	else
+	{
 		bench->pb++;
+		bench->total++;
+	}
 }

@@ -48,6 +48,7 @@ static int bench_init(t_bench *bench, t_config *cfg)
     bench->sa = 0;
     bench->sb = 0;
     bench->ss = 0;
+    bench->total = 0;
     return (1);
 }
 

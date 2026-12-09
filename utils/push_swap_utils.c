@@ -38,22 +38,26 @@ double	compute_disorder(t_stack *stack)
 void bench_it(t_bench *bench, double disorder)
 {
 	t_strategy	st;
-	int			total;
+	char		*s;
 
-	total = (bench->ra + bench->rb + bench->rr + bench->rra + bench->rrb +bench->rrr)
-		+ (bench->sa + bench->sb + bench->ss + bench->pa + bench->pb);
 	st = bench->isBench->strategy;
-
     ft_printf("[bench] disorder:   %f%%\n",disorder);
 	if (st == 0)
-    	ft_printf("[bench] strategy:   %s\n","SIMPLE");
+    	ft_printf("[bench] strategy:   %s  O(n2)\n","SIMPLE");
 	else if (st == 1)
-    	ft_printf("[bench] strategy:   %s\n","MEDIUM");
+    	ft_printf("[bench] strategy:   %s O(n√n)\n","MEDIUM");
 	else if (st == 2)
-    	ft_printf("[bench] strategy:   %s\n","COMPLEX");
+    	ft_printf("[bench] strategy:   %s O(n log n)\n","COMPLEX");
 	else if (st == 3)
-    	ft_printf("[bench] strategy:	%s\n","ADAPTIVE");
-	ft_printf("[bench] total_ops:	%d\n",total);
+	{
+		if (bench->isBench->strategy == 4 && disorder > 0 && disorder < 0.2)
+    		ft_printf("[bench] strategy:	%s %s\n","ADAPTIVE", "O(n2)");
+		if (bench->isBench->strategy == 4 && disorder > 0.2 && disorder < 0.5)
+    		ft_printf("[bench] strategy:	%s %s\n","ADAPTIVE", "O(n√n)");
+		else
+    		ft_printf("[bench] strategy:	%s %s\n","ADAPTIVE", "O(n log n)");
+	}
+	ft_printf("[bench] total_ops:	%d\n",bench->total);
 	ft_printf("[bench] sa:	%d	sb:	%d	ss:	%d	pa:	%d	pb:	%d\n", bench->sa, bench->sb,
 		 bench->ss, bench->pa, bench->pb);
 	ft_printf("[bench] ra:	%d	rb:	%d	rr:	%d	rra:	%d	rrb:	%d	rrr:	%d\n", bench->ra, bench->rb,
