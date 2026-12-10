@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/08 12:42:48 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:17:56 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,11 +92,16 @@ void    ss(t_stack *a, t_stack *b, t_bench *bench);
 
 double  compute_disorder(t_stack *stack);
 void	sort_simple(t_stack *a, t_stack *b, t_bench *bench);
-void    sort_medium(t_stack *a, t_stack *b);
-void    sort_complex(t_stack *a, t_stack *b);
-void    sort_adaptive(t_stack *a, t_stack *b);
-int     is_sorted(t_stack *a);
+void    sort_medium(t_stack *a, t_stack *b, t_bench *bench);
+void    sort_complex(t_stack *a, t_stack *b, t_bench *bench);
+int     sort_small(t_stack *a, t_stack *b, t_bench *bench);
+void    sort_adaptive(t_stack *a, t_stack *b, t_bench *bench);
 void    bench_it(t_bench *bench, double disorder);
+
+t_node *find_max(t_stack *stack);
+int	find_min_pos(t_stack *stack);
+int	is_sorted(t_stack *a);
+void set_index(t_stack *stack);
 
 
 # endif

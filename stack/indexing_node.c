@@ -36,26 +36,6 @@ int	is_sorted(t_stack *a)
 	return (1);
 }
 
-static t_node  *find_min(t_stack *stack)
-{
-    t_node *cur;
-    t_node *min;
-
-    if(!stack || !stack->top)
-        return(NULL);
-    cur = stack->top;
-    min = cur;
-    
-    while (cur)
-    {
-        if(min->index > cur->index)
-            min = cur;
-        cur = cur->next;
-    }
-    return(min);
-    
-}
-
 t_node *find_max(t_stack *stack)
 {
     t_node *cur;

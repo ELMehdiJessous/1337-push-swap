@@ -4,6 +4,9 @@ SRC = parsing/ft_split.c\
 	 stack/stack_init.c\
 	 stack/indexing_node.c\
 	 sorting/simple.c\
+	 sorting/medium.c\
+	 sorting/complex.c\
+	 sorting/sort_small.c\
 	 operations/push.c\
 	 operations/reverse.c\
 	 operations/rotate.c\
@@ -13,8 +16,7 @@ SRC = parsing/ft_split.c\
 
 OBJ = ${SRC:%.c=%.o}
 NAME = push_swap.a
-CC = cc 
-# -Wall -Wextra -Werror
+CC = cc -Wall -Wextra -Werror
 
 ALL: $(NAME)
 

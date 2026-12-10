@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:50:55 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/08 13:39:12 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:06:53 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,18 +62,18 @@ void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
     disorder = compute_disorder(a);
    if (cfg->strategy == 0 && disorder != 0)
         sort_simple(a, b, &bench);
-   // else if (cfg->strategy == 1 && disorder != 0)
-   //    medium_algo(head);
-   // else if (cfg->strategy == 2 && disorder != 0)
-   //    complex_algo(head);
+   else if (cfg->strategy == 1 && disorder != 0)
+        sort_medium(a, b, &bench);
+   else if (cfg->strategy == 2 && disorder != 0)
+        sort_complex(a, b, &bench);
    else
    {
       if (disorder > 0 && disorder < 0.2)
-         sort_simple(a, b, &bench);
-      // else if (disorder > 0.2 && disorder < 0.5)
-      //    medium_algo(head);
-      // else if (disorder != 0)
-      //    complex_algo(head);
+            sort_simple(a, b, &bench);
+      else if (disorder > 0.2 && disorder < 0.5)
+            sort_medium(a, b, &bench);
+      else if (disorder != 0)
+            sort_complex(a, b, &bench);
    }
    if (bench.isBench->bench == 1)
         bench_it(&bench, disorder);
