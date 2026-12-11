@@ -20,7 +20,7 @@ static int rotate(t_stack *a)
 
 void    ra(t_stack *a, t_bench *bench)
 {
-	if (rotate(a) && bench->isBench->bench == 0)
+	if (rotate(a) && bench->enabled == 0)
 	    write(1, "ra\n", 3);
     else
     {
@@ -31,7 +31,7 @@ void    ra(t_stack *a, t_bench *bench)
 
 void	rb(t_stack *b, t_bench *bench)
 {
-	if (rotate(b) && bench->isBench->bench == 0)
+	if (rotate(b) && bench->enabled == 0)
 	    write(1, "rb\n", 3);
     else
     {
@@ -43,7 +43,7 @@ void	rb(t_stack *b, t_bench *bench)
 void	rr(t_stack *a, t_stack *b, t_bench *bench)
 {
 	
-    if ((rotate(a) || rotate(b)) && bench->isBench->bench == 0)
+    if ((rotate(a) || rotate(b)) && bench->enabled == 0)
 	    write(1, "rr\n", 3);
     else
     {

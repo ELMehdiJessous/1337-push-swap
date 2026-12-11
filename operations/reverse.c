@@ -20,7 +20,7 @@ static int reverse(t_stack *a)
 
 void	rra(t_stack *a, t_bench *bench)
 {
-	if (reverse(a) && bench->isBench->bench == 0)
+	if (reverse(a) && bench->enabled == 0)
 	    write(1, "rra\n", 4);
     else
     {
@@ -31,7 +31,7 @@ void	rra(t_stack *a, t_bench *bench)
 
 void	rrb(t_stack *b, t_bench *bench)
 {
-	if (reverse(b) && bench->isBench->bench == 0)
+	if (reverse(b) && bench->enabled == 0)
 	    write(1, "rrb\n", 4);
     else
     {
@@ -43,7 +43,7 @@ void	rrb(t_stack *b, t_bench *bench)
 
 void	rrr(t_stack *a, t_stack *b, t_bench *bench)
 {
-    if ((reverse(a) || reverse(b)) && bench->isBench->bench == 0)
+    if ((reverse(a) || reverse(b)) && bench->enabled == 0)
 	    write(1, "rrr\n", 4);
     else
     {

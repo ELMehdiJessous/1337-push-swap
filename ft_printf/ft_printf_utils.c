@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:14:31 by eljessou          #+#    #+#             */
-/*   Updated: 2026/11/28 17:13:07 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:28:14 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	ft_putstr(const char *s)
 	int	i;
 
 	if (!s)
-		return (write(1, "(null)", 6));
+		return (write(2, "(null)", 6));
 	i = 0;
 	while (*s)
 		i += ft_putchar(*s++);
@@ -31,16 +31,16 @@ int	ft_putnbr(int n)
 
 	count = 0;
 	if (n == -2147483648)
-		return (write (1, "-2147483648", 11));
+		return (write (2, "-2147483648", 11));
 	if (n < 0)
 	{
-		count += write (1, "-", 1);
+		count += write (2, "-", 1);
 		n = -n;
 	}
 	if (n > 9)
 		count += ft_putnbr(n / 10);
 	r = n % 10 + '0';
-	count += write(1, &r, 1);
+	count += write(2, &r, 1);
 	return (count);
 }
 

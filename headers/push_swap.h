@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/10 17:17:56 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:37:42 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ typedef struct s_config
 
 typedef struct bench
 {
-    t_config    *isBench;
+    int         enabled;
+    int         strategy;
     int         pa;
     int         pb;
     int         rra;

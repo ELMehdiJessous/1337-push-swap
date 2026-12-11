@@ -6,7 +6,7 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 17:57:40 by eljessou          #+#    #+#             */
-/*   Updated: 2026/11/28 17:08:38 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:27:44 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	ft_printf(const char *str, ...)
 	int		count;
 	va_list	ap;
 
-	if (write(1, "", 0) == -1)
+	if (write(2, "", 0) == -1)
 		return (-1);
 	count = 0;
 	va_start (ap, str);
@@ -53,7 +53,7 @@ int	ft_printf(const char *str, ...)
 			count += ft_handl(*str, ap);
 		}
 		else
-			count += write(1, &(*str), 1);
+			count += write(2, &(*str), 1);
 		str++;
 	}
 	va_end(ap);

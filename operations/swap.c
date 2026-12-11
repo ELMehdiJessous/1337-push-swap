@@ -19,7 +19,7 @@ static int swap(t_stack *head)
 
 void	sa(t_stack *a, t_bench *bench)
 {
-	if (swap(a) && bench->isBench->bench == 0)
+	if (swap(a) && bench->enabled == 0)
 	    write(1, "sa\n", 3);
     else
     {
@@ -30,7 +30,7 @@ void	sa(t_stack *a, t_bench *bench)
 
 void	sb(t_stack *b, t_bench *bench)
 {
-	if (swap(b) && bench->isBench->bench == 0)
+	if (swap(b) && bench->enabled == 0)
 	    write(1, "sb\n", 3);
     else
     {
@@ -41,7 +41,7 @@ void	sb(t_stack *b, t_bench *bench)
 
 void	ss(t_stack *a, t_stack *b, t_bench *bench)
 {
-    if ((swap(a) || swap(b)) && bench->isBench->bench == 0)
+    if ((swap(a) && swap(b)) && bench->enabled == 0)
 	    write(1, "ss\n", 3);
     else
     {

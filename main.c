@@ -6,23 +6,11 @@
 /*   By: eljessou <eljessou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:50:55 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/10 17:06:53 by eljessou         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:38:58 by eljessou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "headers/push_swap.h"
-
-void lst_print(t_stack *a)
-{
-    t_node *tmp;
-
-    tmp = a->top;
-    while (tmp)
-    {
-        printf("%d\n", tmp->val);
-        tmp = tmp->next;
-    }
-}
 
 static void init_stack_empty(t_stack *s)
 {
@@ -30,13 +18,10 @@ static void init_stack_empty(t_stack *s)
     s->size = 0;
 }
 
-static int bench_init(t_bench *bench, t_config *cfg)
+static void bench_init(t_bench *bench, t_config *cfg)
 {
-    bench->isBench = malloc(sizeof(t_config));
-    if (!bench->isBench)
-        return (0);
-    bench->isBench->bench = cfg->bench;
-    bench->isBench->strategy = cfg->strategy;
+    bench->enabled = cfg->bench;
+    bench->strategy =cfg->strategy;
     bench->pa = 0;
     bench->pb = 0;
     bench->rra = 0;
@@ -49,7 +34,6 @@ static int bench_init(t_bench *bench, t_config *cfg)
     bench->sb = 0;
     bench->ss = 0;
     bench->total = 0;
-    return (1);
 }
 
 void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
@@ -57,25 +41,22 @@ void    run_sort(t_stack *a, t_stack *b, t_config *cfg)
     double  disorder;
     t_bench bench;
 
-    if (!bench_init(&bench, cfg))
-        return;
+    bench_init(&bench, cfg);
     disorder = compute_disorder(a);
-   if (cfg->strategy == 0 && disorder != 0)
+    if (cfg->strategy == 0 && disorder != 0)
         sort_simple(a, b, &bench);
-   else if (cfg->strategy == 1 && disorder != 0)
+    else if (cfg->strategy == 1 && disorder != 0)
         sort_medium(a, b, &bench);
-   else if (cfg->strategy == 2 && disorder != 0)
+    else if (cfg->strategy == 2 && disorder != 0)
         sort_complex(a, b, &bench);
-   else
-   {
-      if (disorder > 0 && disorder < 0.2)
+    else
+        if (disorder > 0 && disorder < 0.2)
             sort_simple(a, b, &bench);
-      else if (disorder > 0.2 && disorder < 0.5)
+        else if (disorder > 0.2 && disorder < 0.5)
             sort_medium(a, b, &bench);
-      else if (disorder != 0)
+        else if (disorder != 0)
             sort_complex(a, b, &bench);
-   }
-   if (bench.isBench->bench == 1)
+    if (bench.enabled == 1)
         bench_it(&bench, disorder);
 }
 
@@ -95,11 +76,10 @@ int main(int argc, char **argv)
     init_config(&cfg);
     strs = ft_split(&argv[1], argc - 1 ,&cfg, &strsSize);
     if (!strs || strsSize == 1)
-        return (error_returned());
+        return (free_all_strs(strs, strsSize) ,error_returned());
     if (!strs || !strsSize || !init_stack(&a, strs, strsSize) || !a.top)
         return (error_returned());
     run_sort(&a,&b,&cfg);
-    // lst_print(&a);
-    // free_all(&a);
-    // free_all(&b);
+    free_all(&a);
+    free_all(&b);
 }
